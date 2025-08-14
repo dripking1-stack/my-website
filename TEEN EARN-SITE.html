@@ -1,0 +1,292 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Let Teens Earn — A Modern Parent’s Guide</title>
+  <meta name="description" content="A professional, research-informed landing page showing why parents should allow teenagers to make money safely, ethically, and productively." />
+  <meta property="og:title" content="Let Teens Earn — A Modern Parent’s Guide" />
+  <meta property="og:description" content="Why teen income builds skills, confidence, and financial literacy — with a parent-first safety framework." />
+  <meta property="og:type" content="website" />
+  <meta property="og:image" content="https://images.unsplash.com/photo-1522202176988-66273c2fd55f?w=1600&q=80&auto=format&fit=crop" />
+  <meta name="theme-color" content="#111827" />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #0b1220;
+      --text: #e5e7eb;
+      --muted: #9ca3af;
+      --brand: #6ee7b7; /* mint */
+      --brand-deep: #10b981; /* emerald */
+      --card: #111827;
+      --line: #1f2937;
+      --accent: #60a5fa;
+      --warning: #f59e0b;
+      --danger: #ef4444;
+      --shadow: 0 10px 30px rgba(0,0,0,.35);
+      --radius: 18px;
+    }
+    * { box-sizing: border-box; }
+    html, body { margin: 0; padding: 0; background: var(--bg); color: var(--text); font-family: 'Inter', system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif; }
+    a { color: inherit; text-decoration: none; }
+    img { max-width: 100%; display: block; }
+    .container { width: min(1200px, 90%); margin: 0 auto; }
+    .badge { display: inline-flex; align-items: center; gap: .5rem; padding: .4rem .7rem; border: 1px solid var(--line); border-radius: 999px; background: rgba(255,255,255,.04); color: var(--muted); font-size: .85rem; }
+    .badge .dot { width: 8px; height: 8px; border-radius: 50%; background: var(--brand); box-shadow: 0 0 12px var(--brand); }
+    header.nav { position: sticky; top: 0; z-index: 50; backdrop-filter: blur(10px); background: rgba(11,18,32,.6); border-bottom: 1px solid var(--line); }
+    .nav-inner { display:flex; align-items:center; justify-content:space-between; padding: 1rem 0; }
+    .logo { display:flex; align-items:center; gap:.7rem; font-weight:800; letter-spacing:.2px; }
+    .logo .mark { width: 32px; height: 32px; border-radius: 10px; background: linear-gradient(135deg,var(--brand),var(--accent)); box-shadow: var(--shadow); }
+    .nav-links { display:flex; gap:1rem; align-items:center; }
+    .nav-links a { padding:.6rem .9rem; border-radius: 12px; color: var(--muted); transition: .2s ease; }
+    .nav-links a:hover { background: rgba(255,255,255,.06); color: var(--text); }
+    .btn { display:inline-flex; align-items:center; gap:.6rem; padding:.9rem 1.1rem; border-radius: 14px; border:1px solid var(--line); background: #0e1526; color: var(--text); font-weight:600; transition:.2s ease; box-shadow: var(--shadow); }
+    .btn:hover { transform: translateY(-2px); }
+    .btn.brand { background: linear-gradient(135deg,var(--brand),var(--brand-deep)); color:#052e24; border-color: transparent; }
+    .btn.ghost { background: transparent; }
+
+    /* Hero */
+    .hero { padding: 5rem 0 3rem; position: relative; overflow: hidden; }
+    .hero-grid { display:grid; grid-template-columns: 1.2fr 1fr; gap: 2rem; align-items:center; }
+    .headline { font-size: clamp(2.2rem, 4vw + 1rem, 4.1rem); line-height: 1.05; letter-spacing: -.02em; font-weight: 800; }
+    .sub { font-size: 1.1rem; color: var(--muted); margin-top: 1rem; max-width: 58ch; }
+    .cta { display:flex; gap: .9rem; margin-top: 1.6rem; flex-wrap: wrap; }
+    .hero-card { background: linear-gradient(180deg, #0d182f, #0a1324); border: 1px solid var(--line); padding: 1rem; border-radius: var(--radius); }
+    .hero-img { border-radius: var(--radius); overflow: hidden; border: 1px solid var(--line); box-shadow: var(--shadow); }
+    .trust { display:flex; gap: 1.2rem; align-items:center; color: var(--muted); margin-top: 1rem; font-size: .95rem; flex-wrap: wrap; }
+    .trust img { width: 42px; height: 42px; border-radius: 50%; border:1px solid var(--line); }
+
+    /* Section */
+    section { padding: 3.5rem 0; }
+    .section-head { display:flex; align-items: end; justify-content: space-between; gap: 1rem; margin-bottom: 1.8rem; }
+    .h2 { font-size: clamp(1.6rem, 1.6vw + 1rem, 2.2rem); font-weight: 800; letter-spacing: -.01em; }
+    .kicker { color: var(--accent); font-weight: 700; text-transform: uppercase; font-size: .8rem; letter-spacing: .15em; display:block; margin-bottom:.6rem; }
+    .muted { color: var(--muted); }
+    .grid { display:grid; gap: 1rem; }
+    .grid-3 { grid-template-columns: repeat(3, 1fr); }
+    .grid-4 { grid-template-columns: repeat(4, 1fr); }
+    .grid-2 { grid-template-columns: repeat(2, 1fr); }
+
+    .card { background: var(--card); border: 1px solid var(--line); border-radius: var(--radius); padding: 1.1rem; box-shadow: var(--shadow); }
+    .card h3 { margin: .2rem 0 .5rem; font-size: 1.05rem; }
+    .pill { display:inline-block; padding: .25rem .6rem; border-radius: 999px; border:1px solid var(--line); color: var(--muted); font-size: .78rem; }
+
+    /* Benefits list */
+    .benefit { display:flex; align-items:flex-start; gap:.8rem; }
+    .benefit .icon { width: 26px; height: 26px; border-radius: 8px; background: linear-gradient(135deg,var(--accent),#a78bfa); display:grid; place-items:center; font-weight:800; color:#07121e; }
+
+    /* Image strip */
+    .image-strip { display:grid; grid-template-columns: 2fr 1fr 1fr; gap:1rem; }
+    .image-strip img { height: 100%; object-fit: cover; border-radius: var(--radius); border:1px solid var(--line); }
+
+    /* FAQ */
+    details { background: var(--card); border:1px solid var(--line); border-radius: var(--radius); padding: 1rem 1.1rem; box-shadow: var(--shadow); }
+    summary { cursor:pointer; font-weight:600; }
+    details p { margin-top:.6rem; color: var(--muted); }
+    details + details { margin-top:.8rem; }
+
+    /* Footer */
+    footer { border-top: 1px solid var(--line); padding: 2rem 0 4rem; color: var(--muted); }
+
+    /* Responsive */
+    @media (max-width: 950px) {
+      .hero-grid { grid-template-columns: 1fr; }
+      .grid-3 { grid-template-columns: 1fr 1fr; }
+      .grid-4 { grid-template-columns: 1fr 1fr; }
+    }
+    @media (max-width: 640px) {
+      .grid-3, .grid-4, .grid-2 { grid-template-columns: 1fr; }
+      .nav-links { display:none; }
+    }
+  </style>
+</head>
+<body>
+  <header class="nav">
+    <div class="container nav-inner">
+      <a class="logo" href="#top">
+        <span class="mark"></span>
+        <span>TeenEarn</span>
+      </a>
+      <nav class="nav-links">
+        <a href="#benefits">Benefits</a>
+        <a href="#framework">Safety</a>
+        <a href="#ideas">Ideas</a>
+        <a href="#faq">FAQ</a>
+        <a class="btn" href="#get">Get the Toolkit</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="top" class="hero">
+    <div class="container hero-grid">
+      <div>
+        <span class="badge"><span class="dot"></span> Parent-first approach</span>
+        <h1 class="headline">Let Teens Earn, Learn, and Lead</h1>
+        <p class="sub">A professional, parent-approved guide that shows the <strong>positive side of teenagers making money</strong> — how income builds discipline, confidence, and future-ready skills — with a clear framework to keep school first and safety front-and-center.</p>
+        <div class="cta">
+          <a class="btn brand" href="#get">Get the Toolkit</a>
+          <a class="btn ghost" href="#benefits">See Benefits</a>
+        </div>
+        <div class="trust">
+          <span class="pill">Age-appropriate</span>
+          <span class="pill">Ethical & Safe</span>
+          <span class="pill">Balanced with School</span>
+        </div>
+      </div>
+      <div class="hero-card">
+        <div class="hero-img">
+          <img alt="Positive teen entrepreneurship — collaboration and creativity" src="https://images.unsplash.com/photo-1522202176988-66273c2fd55f?w=1600&q=80&auto=format&fit=crop"/>
+        </div>
+        <div class="muted" style="padding: .8rem 0 .2rem; font-size:.9rem;">Real skills, real-world context, real confidence.</div>
+      </div>
+    </div>
+  </main>
+
+  <section id="benefits">
+    <div class="container">
+      <div class="section-head">
+        <div>
+          <span class="kicker">Why it matters</span>
+          <h2 class="h2">Positive Outcomes When Teens Earn</h2>
+        </div>
+        <p class="muted" style="max-width: 60ch;">When guided well, earning is not a distraction — it’s a classroom. Teens practice responsibility, money habits, and communication while discovering interests that can shape careers.</p>
+      </div>
+
+      <div class="grid grid-3">
+        <div class="card benefit"><span class="icon">✔</span><div><h3>Financial Literacy</h3><p class="muted">Budgeting, saving, and the value of time. Teens learn to plan, not just spend.</p></div></div>
+        <div class="card benefit"><span class="icon">✔</span><div><h3>Work Ethic & Discipline</h3><p class="muted">Showing up, delivering, and learning from feedback builds resilience.</p></div></div>
+        <div class="card benefit"><span class="icon">✔</span><div><h3>Confidence & Communication</h3><p class="muted">Talking to clients, teammates, and adults strengthens real-world communication.</p></div></div>
+        <div class="card benefit"><span class="icon">✔</span><div><h3>Portfolio & Experience</h3><p class="muted">Early wins (no matter how small) become a track record for jobs, scholarships, and college essays.</p></div></div>
+        <div class="card benefit"><span class="icon">✔</span><div><h3>Time Management</h3><p class="muted">Balancing school and side income teaches prioritization and planning.</p></div></div>
+        <div class="card benefit"><span class="icon">✔</span><div><h3>Entrepreneurial Mindset</h3><p class="muted">Creativity, problem-solving, and ownership — the core of modern careers.</p></div></div>
+        <div class="card benefit"><span class="icon">✔</span><div><h3>Healthy Relationship with Money</h3><p class="muted">Earning reduces entitlement and encourages thoughtful decisions about spending.</p></div></div>
+        <div class="card benefit"><span class="icon">✔</span><div><h3>Networking & Mentorship</h3><p class="muted">Interactions with coaches, clients, and mentors widen opportunity.</p></div></div>
+        <div class="card benefit"><span class="icon">✔</span><div><h3>Purpose & Direction</h3><p class="muted">Teens test interests in the real world and discover what energizes them.</p></div></div>
+      </div>
+
+      <div style="margin-top:1.6rem;" class="image-strip">
+        <img alt="Teen presenting a project" src="https://images.unsplash.com/photo-1556767576-cfba2f97c41e?w=1400&q=80&auto=format&fit=crop"/>
+        <img alt="Teen working on laptop with notebook" src="https://images.unsplash.com/photo-1513258496099-48168024aec0?w=1400&q=80&auto=format&fit=crop"/>
+        <img alt="Teens collaborating in a creative space" src="https://images.unsplash.com/photo-1529336953121-ad23b533d1dc?w=1400&q=80&auto=format&fit=crop"/>
+      </div>
+    </div>
+  </section>
+
+  <section id="framework">
+    <div class="container">
+      <div class="section-head">
+        <div>
+          <span class="kicker">Safety & balance</span>
+          <h2 class="h2">Smart Parent Framework</h2>
+        </div>
+      </div>
+
+      <div class="grid grid-2">
+        <div class="card">
+          <h3>Do This ✅</h3>
+          <ul class="muted">
+            <li>Set a weekly time cap and keep school first.</li>
+            <li>Agree on approved platforms, clients, or neighborhoods.</li>
+            <li>Review offers and messages together to block scams.</li>
+            <li>Use a dedicated email and keep personal data private.</li>
+            <li>Track earnings and savings with a simple budget app or sheet.</li>
+            <li>Reflect monthly: what went well, what to change, what to pause.</li>
+            <li>Celebrate effort and learning, not just the payout.</li>
+          </ul>
+        </div>
+        <div class="card">
+          <h3>Avoid This 🚫</h3>
+          <ul class="muted">
+            <li>Late-night gigs that cut into sleep or schoolwork.</li>
+            <li>Unverified requests for IDs, selfies, or bank details.</li>
+            <li>Jobs that are physically risky or age-inappropriate.</li>
+            <li>Unsustainable schedules (exams season gets priority).</li>
+            <li>Unclear expectations — always define scope and deadline.</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="grid grid-3" style="margin-top:1rem;">
+        <div class="card"><h3>Legal & Local</h3><p class="muted">Check local laws on age, hours, and permits. Keep records for taxes if required. Parents/guardians oversee contracts.</p></div>
+        <div class="card"><h3>Digital Safety</h3><p class="muted">Use guardian-approved platforms, avoid oversharing, and enable two-factor authentication on accounts.</p></div>
+        <div class="card"><h3>Wellbeing First</h3><p class="muted">Work must not compromise sleep, grades, or mental health. Pause during exam periods.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="ideas">
+    <div class="container">
+      <div class="section-head">
+        <div>
+          <span class="kicker">Get started</span>
+          <h2 class="h2">Age-Appropriate Earning Ideas</h2>
+        </div>
+        <p class="muted" style="max-width:60ch;">Pick one, set a tiny weekly time box (e.g., 3–5 hrs), and focus on quality. Parents co-pilot outreach and safety.</p>
+      </div>
+
+      <div class="grid grid-4">
+        <div class="card"><h3>13–14</h3><ul class="muted"><li>Neighborhood chores: lawn, wash car, organize.</li><li>Pet care: dog walking, feeding, grooming assist.</li><li>Digital: simple Canva flyers for local shops (parent contact).</li></ul></div>
+        <div class="card"><h3>15–16</h3><ul class="muted"><li>Tutoring younger students (math, reading, arts).</li><li>Content assist: caption writing, basic video edits.</li><li>Thrift/resell: curate items with parent account.</li></ul></div>
+        <div class="card"><h3>17–18</h3><ul class="muted"><li>Freelance: design, coding, photography assist.</li><li>Event crew: setup, ushering, tech runner.</li><li>Micro-business: print-on-demand or custom merch.</li></ul></div>
+        <div class="card"><h3>Universal</h3><ul class="muted"><li>Seasonal projects (holiday decor, exam prep packs).</li><li>Community gigs via trusted adult networks.</li><li>Portfolio building: document work, request references.</li></ul></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="faq">
+    <div class="container">
+      <div class="section-head">
+        <div>
+          <span class="kicker">Questions parents ask</span>
+          <h2 class="h2">FAQs</h2>
+        </div>
+      </div>
+
+      <details>
+        <summary>Will earning distract from school?</summary>
+        <p>Not when it’s time-boxed and supervised. We recommend a small weekly cap and pausing work during exam periods. The goal is learning and responsibility, not long hours.</p>
+      </details>
+      <details>
+        <summary>What about online safety?</summary>
+        <p>Teens should use guardian-approved platforms, keep personal info private, and enable 2FA. Parents co-review messages and offers to spot scams or inappropriate requests.</p>
+      </details>
+      <details>
+        <summary>Are there legal restrictions?</summary>
+        <p>Yes, and they vary by location: check age limits, permitted hours, and any licenses needed. Keep basic records of income and expenses for tax purposes where required.</p>
+      </details>
+      <details>
+        <summary>How do we keep it balanced?</summary>
+        <p>Agree on priorities in writing: school, sleep, and health come first. Use a simple weekly plan, and review together every month to adjust.</p>
+      </details>
+    </div>
+  </section>
+
+  <section id="get">
+    <div class="container">
+      <div class="card" style="display:flex; flex-wrap:wrap; gap:1rem; align-items:center; justify-content:space-between;">
+        <div>
+          <h2 class="h2">Get the Parent–Teen Earning Toolkit</h2>
+          <p class="muted">Includes editable agreements, time-box templates, a safety checklist, and portfolio sheets to track wins.</p>
+        </div>
+        <div class="cta">
+          <a class="btn brand" href="#">Buy License</a>
+          <a class="btn" href="#">Download Sample</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <div class="container" style="display:flex; align-items:center; justify-content:space-between; gap:1rem; flex-wrap:wrap;">
+      <div class="logo"><span class="mark"></span><span>TeenEarn</span></div>
+      <div>© <span id="year"></span> TeenEarn. Educational content only; not legal advice.</div>
+    </div>
+  </footer>
+
+  <script>
+    document.getElementById('year').textContent = new Date().getFullYear();
+  </script>
+</body>
+</html>
